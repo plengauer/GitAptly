@@ -17,7 +17,7 @@ jobs:
       issues: write
       security-events: write
     steps:
-      - uses: plengauer/opentelemetry-bash/actions/instrument/job@v5.69.0
+      - uses: plengauer/opentelemetry-bash/actions/instrument/job@c4b54d70bde4e9144ef7e08efdbe21eb4a72d5fc # v5.69.0
         with:
           secrets_to_redact: '${{ toJSON(secrets) }}'
         env:
