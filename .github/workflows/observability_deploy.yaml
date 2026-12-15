@@ -13,7 +13,7 @@ jobs:
     concurrency:
       group: otel-deploy-job-${{ github.ref_name }}
     steps:
-      - uses: plengauer/Thoth/actions/instrument/deploy@4b71071b2b044a176398118df98bb6b897a8458e # v5.61.4
+      - uses: plengauer/Thoth/actions/instrument/deploy@c4b54d70bde4e9144ef7e08efdbe21eb4a72d5fc # v5.69.0
         env:
           OTEL_EXPORTER_OTLP_ENDPOINT: '${{ secrets.OTEL_EXPORTER_OTLP_ENDPOINT }}'
           OTEL_EXPORTER_OTLP_HEADERS: '${{ secrets.OTEL_EXPORTER_OTLP_HEADERS }}'
