@@ -19,8 +19,15 @@ jobs:
     permissions:
       contents: write
       pull-requests: write
+      copilot-requests: write
+      id-token: write
     steps:
+      - id: broker
+        uses: plengauer/github-token-broker@dc6a7c95ca9b0508e71b780bd538a0eadedbf313 # v0.1.1
+        with:
+          url: ${{ vars.TOKEN_BROKER_URL }}
       - uses: plengauer/autoversion@de18b86671e27145d689f84b43978cf5f1a5d16c # v5.2.0
         with:
-          github_token: ${{ secrets.ACTIONS_GITHUB_TOKEN || github.token }}
+          github_token: ${{ steps.broker.outputs.token }}
+          copilot_token: ${{ github.token }}
           increments: ${{ github.ref_name == 'main' && 'major;minor' || 'patch' }}
